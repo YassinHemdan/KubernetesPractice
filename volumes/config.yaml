@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: request-counter-config
+
+data:
+  application.properties: |
+    app.data-file=/data/request-counter.txt

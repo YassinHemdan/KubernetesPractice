@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: request-counter
+  labels:
+    app: counter-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: counter-app
+  template:
+    metadata:
+      labels:
+        app: counter-app
+    spec:
+      containers:
+        - name: request-counter-contaienr
+          image: yaassin/k8s:volumeApp
+          
+          ports:
+            - containerPort: 8080
+          
+          env:
+            - name: APP_CONFIG_FILE
+              value: /config/application.properties
+
+          volumeMounts:
+            # Persistent storage
+            - name: counter-storage
+              mountPath: /data
+
+            # Application configuration
+            - name: app-config
+              mountPath: /config
+              readOnly: true
+    
+      volumes:
+        # PVC
+        - name: counter-storage
+          persistentVolumeClaim:
+            claimName: counter-pvc
+
+        # ConfigMap
+        - name: app-config
+          configMap:
+            name: request-counter-config
